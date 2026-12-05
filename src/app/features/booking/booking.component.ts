@@ -1,12 +1,15 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { AvailabilityResponseDto, BookingsControllerService, BookingViewDto, BusinessControllerService, PublicBusinessResponseDto, PublicServiceDto } from '../../api/service-proxies';
+import { AvailabilitySlotDto, BookingsControllerService, BookingViewDto, BusinessControllerService, PublicBusinessResponseDto, PublicServiceDto } from '../../api/service-proxies';
 import { ServiceStepComponent } from './components/service-step/service-step.component';
+import { ScheduleStepComponent } from './components/schedule-step/schedule-step.component';
+import { addDays, iranianWeekday, tehranToday } from '../../core/helper/jalali-date';
+import { BOOKING_WINDOW_DAYS } from '../../shared/global.config';
 
 type Step = 'service' | 'schedule' | 'details' | 'done';
 
 @Component({
-  imports: [ServiceStepComponent],
+  imports: [ServiceStepComponent, ScheduleStepComponent],
   selector: 'app-booking',
   styleUrl: './booking.component.scss',
   templateUrl: './booking.component.html',
@@ -25,9 +28,9 @@ export class BookingComponent {
 
   protected readonly service = signal<PublicServiceDto | null>(null);
   protected readonly date = signal<string | null>(null);
-  protected readonly slots = signal<AvailabilityResponseDto[]>([]);
+  protected readonly slots = signal<AvailabilitySlotDto[]>([]);
   protected readonly slotsLoading = signal(false);
-  protected readonly slot = signal<AvailabilityResponseDto | null>(null);
+  protected readonly slot = signal<AvailabilitySlotDto | null>(null);
   protected readonly submitting = signal(false);
   protected readonly booked = signal<BookingViewDto | null>(null);
 
@@ -44,5 +47,49 @@ export class BookingComponent {
     this.slots.set([]);
     this.slot.set(null);
     this.step.set('schedule');
+  }
+
+  protected pickDate(iso: string): void {
+    this.date.set(iso);
+    this.slot.set(null);
+    this.loadSlots();
+  }
+
+  protected pickSlot(s: any): void {
+    this.slot.set(s);
+    this.step.set('details');
+  }
+
+  protected back(): void {
+    const order: Step[] = ['service', 'schedule', 'details'];
+    const i = order.indexOf(this.step());
+    if (i > 0) this.step.set(order[i - 1]);
+  }
+
+  protected readonly openDates = computed(() => {
+    const hours = this.business()?.hours ?? [];
+    const dates: string[] = [];
+    const today = tehranToday();
+    for (let i = 0; i < BOOKING_WINDOW_DAYS; i++) {
+      const iso = addDays(today, i);
+      const day = hours.find((h) => h.weekday === iranianWeekday(iso));
+      if (day?.isOpen) dates.push(iso);
+    }
+    return dates;
+  });
+
+  private loadSlots(): void {
+    const s = this.service();
+    const d = this.date();
+    if (!s || !d) return;
+
+    this.slotsLoading.set(true);
+    this.bookingApi.availability(this.slug, s.id, d).subscribe({
+      next: (res) => {
+        this.slots.set(res.slots);
+        this.slotsLoading.set(false);
+      },
+      error: () => this.slotsLoading.set(false),
+    });
   }
 }

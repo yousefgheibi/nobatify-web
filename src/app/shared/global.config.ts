@@ -9,3 +9,5 @@ export const BUSINESS_CATEGORIES = [
 ];
 
 export const WEEKDAY_NAMES = ['شنبه', 'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه'];
+
+export const BOOKING_WINDOW_DAYS = 14;

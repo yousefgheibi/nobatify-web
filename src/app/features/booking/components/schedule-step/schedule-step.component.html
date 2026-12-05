@@ -1,0 +1,57 @@
+<section class="step py-3">
+  <div class="d-flex align-items-center justify-content-between mb-4">
+    <h2 class="h4 fw-bold mb-0">تاریخ و ساعت</h2>
+    <button type="button" class="btn btn-link px-0" (click)="back.emit()">
+      بازگشت
+    </button>
+  </div>
+
+  @if (dates().length === 0) {
+    <div class="alert alert-info" role="alert">
+     در دو هفته‌ی آینده نوبت آزاد نداریم.
+    </div>
+  }
+
+  <div class="d-flex flex-wrap gap-2 mb-4" role="list">
+    @for (d of dates(); track d) {
+      <button
+        type="button"
+        role="listitem"
+        class="btn btn-sm rounded-pill"
+        [class.btn-primary]="d === selectedDate()"
+        [class.btn-outline-secondary]="d !== selectedDate()"
+        [attr.aria-pressed]="d === selectedDate()"
+        (click)="dateChosen.emit(d)"
+      >
+        {{ dayLabel(d) }}
+      </button>
+    }
+  </div>
+
+  @if (selectedDate()) {
+    @if (loading()) {
+      <div class="d-flex align-items-center gap-2 text-secondary mb-3">
+        <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+        <span>در حال یافتن ساعت‌های آزاد…</span>
+      </div>
+    } @else if (slots().length === 0) {
+        <div class="alert alert-info" role="alert">
+     برای این روز ساعت آزادی نمانده.
+    </div>
+    } @else {
+      <div class="d-flex flex-wrap gap-2">
+        @for (s of slots(); track s.startsAt) {
+          <button
+            type="button"
+            class="btn btn-sm"
+            [class.btn-primary]="s.startsAt === selectedSlot()?.startsAt"
+            [class.btn-outline-primary]="s.startsAt !== selectedSlot()?.startsAt"
+            (click)="slotChosen.emit(s)"
+          >
+            {{ s.time }}
+          </button>
+        }
+      </div>
+    }
+  }
+</section>
