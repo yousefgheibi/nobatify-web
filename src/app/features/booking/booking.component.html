@@ -59,7 +59,9 @@
     }
 
     @switch (step()) {
-
+      @case ('service') {
+        <app-service-step [services]="biz.services" (picked)="pickService($event)" />
+      }
     }
   }
 </main>
