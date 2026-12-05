@@ -1,0 +1,65 @@
+<main class="page">
+  @if (notFound()) {
+    <div class="card text-center p-4">
+      <h1>صفحه پیدا نشد</h1>
+      <p class="text-secondary mb-0">
+        آدرس وارد شده درست نیست یا این کسب‌وکار هنوز فعال نشده است.
+      </p>
+    </div>
+  } @else if (!business()) {
+    <div class="card text-center p-4 text-secondary">
+      در حال بارگذاری…
+    </div>
+  } @else {
+    @let biz = business()!;
+
+    <header class="card d-flex flex-row align-items-center gap-3 p-3">
+      <div
+        class="shop-logo rounded-3 bg-success text-white d-flex align-items-center justify-content-center fw-bold flex-shrink-0"
+        aria-hidden="true"
+      >
+        {{ biz.name.charAt(0) }}
+      </div>
+
+      <div class="flex-grow-1">
+        <h1 class="h5 mb-1">{{ biz.name }}</h1>
+
+        <p class="text-secondary small mb-0">
+          {{ biz.category }} · {{ biz.city }}
+        </p>
+
+        @if (biz.address) {
+          <p class="text-secondary small mb-0 mt-1">
+            {{ biz.address }}
+          </p>
+        }
+      </div>
+    </header>
+
+    @if (step() !== 'done') {
+      <nav
+        class="steps d-grid text-center small text-secondary"
+        aria-label="مراحل رزرو"
+      >
+        <span class="py-2 border-bottom border-3"
+          [class.active]="step() === 'service'">
+          ۱. خدمت
+        </span>
+
+        <span class="py-2 border-bottom border-3"
+          [class.active]="step() === 'schedule'">
+          ۲. زمان
+        </span>
+
+        <span class="py-2 border-bottom border-3"
+          [class.active]="step() === 'details'">
+          ۳. اطلاعات
+        </span>
+      </nav>
+    }
+
+    @switch (step()) {
+
+    }
+  }
+</main>

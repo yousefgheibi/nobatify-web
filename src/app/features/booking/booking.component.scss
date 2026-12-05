@@ -1,0 +1,15 @@
+.shop-logo {
+  width: 56px;
+  height: 56px;
+  font-size: 24px;
+}
+
+.steps {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  .active {
+    color: var(--bs-success);
+    border-color: var(--bs-success) !important;
+    font-weight: 700;
+  }
+}
