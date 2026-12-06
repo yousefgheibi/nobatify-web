@@ -84,6 +84,9 @@
           (back)="back()"
         />
       }
+      @case ('done') {
+        <app-done-step [booking]="booked()!" />
+      }
     }
   }
 </main>

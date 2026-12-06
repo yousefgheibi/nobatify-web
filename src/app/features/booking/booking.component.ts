@@ -6,11 +6,12 @@ import { ScheduleStepComponent } from './components/schedule-step/schedule-step.
 import { addDays, iranianWeekday, tehranToday } from '../../core/helper/jalali-date';
 import { BOOKING_WINDOW_DAYS } from '../../shared/global.config';
 import { DetailsStepComponent } from './components/details-step/details-step.component';
+import { DoneStepComponent } from './components/done-step/done-step.component';
 
 type Step = 'service' | 'schedule' | 'details' | 'done';
 
 @Component({
-  imports: [ServiceStepComponent, ScheduleStepComponent, DetailsStepComponent],
+  imports: [ServiceStepComponent, ScheduleStepComponent, DetailsStepComponent, DoneStepComponent],
   selector: 'app-booking',
   styleUrl: './booking.component.scss',
   templateUrl: './booking.component.html',

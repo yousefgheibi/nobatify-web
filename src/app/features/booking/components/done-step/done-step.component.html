@@ -1,0 +1,44 @@
+<section class="container py-4" style="max-width: 560px;">
+  <!-- آیکون تیک -->
+  <div class="text-center mb-3">
+    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-success-subtle text-success"
+         style="width: 64px; height: 64px; font-size: 32px;" aria-hidden="true">
+      ✓
+    </div>
+  </div>
+
+  <!-- عنوان و متن -->
+  <h2 class="text-center fw-bold mb-2">درخواست شما ثبت شد</h2>
+  <p class="text-center text-secondary mb-4">
+    درخواست شما برای <strong>{{ booking().businessName }}</strong> ارسال شد.
+    بعد از تأیید آرایشگاه، پیامک تأیید برای شما می‌آید.
+  </p>
+
+  <!-- کارت خلاصه -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <span class="text-secondary">خدمت</span>
+        <span class="fw-medium">{{ booking().serviceName }}</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <span class="text-secondary">زمان</span>
+        <span class="fw-medium">{{ dateTime(booking().startsAt) }}</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+        <span class="text-secondary">وضعیت</span>
+        <span class="badge" [attr.data-status]="booking().status">{{ label() }}</span>
+      </div>
+      <div class="d-flex justify-content-between align-items-center py-2">
+        <span class="text-secondary">کد پیگیری</span>
+        <span class="fw-bold font-monospace" dir="ltr">{{ booking().trackingCode }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- دکمه -->
+  <a class="btn btn-primary w-100 py-2"
+     [routerLink]="['/track', booking().trackingCode]">
+    پیگیری وضعیت درخواست
+  </a>
+</section>
