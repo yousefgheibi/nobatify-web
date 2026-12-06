@@ -74,6 +74,16 @@
           (back)="back()"
         />
       }
+      @case ('details') {
+        <app-details-step
+          [serviceName]="service()?.name ?? ''"
+          [priceToman]="service()?.priceToman ?? 0"
+          [startsAt]="slot()?.startsAt ?? null"
+          [submitting]="submitting()"
+          (submitted)="submit($event)"
+          (back)="back()"
+        />
+      }
     }
   }
 </main>

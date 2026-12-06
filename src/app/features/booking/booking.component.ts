@@ -1,15 +1,16 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { AvailabilitySlotDto, BookingsControllerService, BookingViewDto, BusinessControllerService, PublicBusinessResponseDto, PublicServiceDto } from '../../api/service-proxies';
+import { AvailabilitySlotDto, BookingRequestDto, BookingsControllerService, BookingViewDto, BusinessControllerService, PublicBusinessResponseDto, PublicServiceDto } from '../../api/service-proxies';
 import { ServiceStepComponent } from './components/service-step/service-step.component';
 import { ScheduleStepComponent } from './components/schedule-step/schedule-step.component';
 import { addDays, iranianWeekday, tehranToday } from '../../core/helper/jalali-date';
 import { BOOKING_WINDOW_DAYS } from '../../shared/global.config';
+import { DetailsStepComponent } from './components/details-step/details-step.component';
 
 type Step = 'service' | 'schedule' | 'details' | 'done';
 
 @Component({
-  imports: [ServiceStepComponent, ScheduleStepComponent],
+  imports: [ServiceStepComponent, ScheduleStepComponent, DetailsStepComponent],
   selector: 'app-booking',
   styleUrl: './booking.component.scss',
   templateUrl: './booking.component.html',
@@ -91,5 +92,38 @@ export class BookingComponent {
       },
       error: () => this.slotsLoading.set(false),
     });
+  }
+
+  protected submit(details: any): void {
+    const s = this.service();
+    const slot = this.slot();
+    if (!s || !slot || this.submitting()) return;
+
+    this.submitting.set(true);
+
+    const body = new BookingRequestDto({
+      serviceId: s?.id,
+      startsAt: slot?.startsAt,
+      customerName: details?.customerName,
+      customerPhone: details?.customerPhone,
+    });
+
+    this.bookingApi.request(this.slug, body)
+      .subscribe({
+        next: (res) => {
+          this.submitting.set(false);
+          this.booked.set(res);
+          this.step.set('done');
+        },
+        error: (err: any) => {
+          this.submitting.set(false);
+          if (err.status === 409) {
+            // Someone else took the slot: refresh the times and let the customer pick again.
+            this.slot.set(null);
+            this.step.set('schedule');
+            this.loadSlots();
+          }
+        },
+      });
   }
 }
