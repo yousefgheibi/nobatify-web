@@ -1,5 +1,4 @@
-<section class="py-4">
-  <!-- سربرگ -->
+<section class="py-4 page">
   <div class="d-flex justify-content-between align-items-center mb-3">
     <h2 class="h5 mb-0">اطلاعات شما</h2>
     <button type="button" class="btn btn-link p-0 text-decoration-none" (click)="back.emit()">
@@ -7,7 +6,6 @@
     </button>
   </div>
 
-  <!-- خلاصه -->
   <div class="card mb-3">
     <div class="card-body">
       <div class="d-flex justify-content-between border-bottom py-2">
@@ -27,7 +25,6 @@
     </div>
   </div>
 
-  <!-- فرم -->
   <form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="card-body">
       <div class="mb-3">
