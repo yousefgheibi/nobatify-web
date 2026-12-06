@@ -1,0 +1,52 @@
+<main class="page">
+
+  @if (notFound()) {
+    <div class="card shadow-sm text-center">
+      <div class="card-body py-5">
+        <h1 class="h4 fw-bold mb-2">درخواستی پیدا نشد</h1>
+        <p class="text-secondary mb-0">کد پیگیری را دوباره بررسی کنید.</p>
+      </div>
+    </div>
+
+  } @else if (booking(); as b) {
+    <header class="card shadow-sm mb-3">
+      <div class="card-body">
+        <p class="text-secondary mb-1">{{ b.businessName }}</p>
+        <h1 class="h4 fw-bold mb-3">{{ b.serviceName }}</h1>
+         <span class="badge" [attr.data-status]="b.status">{{ label() }}</span>
+      </div>
+    </header>
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+          <span class="text-secondary">زمان</span>
+          <span class="fw-medium">{{ dateTime(b.startsAt) }}</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center py-2 border-bottom">
+          <span class="text-secondary">مبلغ</span>
+          <span class="fw-bold text-success">{{ toman(b.priceToman) }}</span>
+        </div>
+        <div class="d-flex justify-content-between align-items-center py-2">
+          <span class="text-secondary">کد پیگیری</span>
+          <span class="fw-bold font-monospace" dir="ltr">{{ b.trackingCode }}</span>
+        </div>
+      </div>
+    </div>
+
+    @if (b.status === 'PENDING') {
+      <p class="text-secondary text-center mb-0">
+        هنوز تأیید نشده است. بعد از تأیید آرایشگاه پیامک می‌گیرید.
+      </p>
+    }
+
+  } @else {
+    <div class="card shadow-sm text-center">
+      <div class="card-body py-5 text-secondary">
+        <div class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></div>
+        در حال بارگذاری…
+      </div>
+    </div>
+  }
+
+</main>

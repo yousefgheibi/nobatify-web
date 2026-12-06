@@ -21,6 +21,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/booking/booking.component').then((m) => m.BookingComponent),
   },
   {
+    path: 'track/:code',
+    loadComponent: () => import('./features/track/track.component').then((m) => m.TrackComponent),
+  },
+  {
     path: 'panel',
     canActivate: [ownerGuard],
     loadComponent: () => import('./features/panel-shell/panel-shell.component').then((m)=> m.PanelShellComponent),
